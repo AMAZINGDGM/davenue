@@ -1,0 +1,361 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100;200;300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   DAVENUE — Global Design System
+   Black navy luxury. Restrained. Premium.
+   ============================================================ */
+
+:root {
+  /* Core backgrounds */
+  --bg-primary: #020610;
+  --bg-secondary: #040810;
+  --bg-card: #060d1c;
+
+  /* Accent colors — used sparingly */
+  --accent-blue: #1e6dff;
+  --accent-blue-dim: #2a5cd4;
+  --accent-cyan: #4d9fff;
+  --accent-cyan-dim: #3d80cc;
+  --accent-silver: #b0c4d8;
+
+  /* Text hierarchy — improved readability */
+  --text-primary: #f0f4f8;
+  --text-secondary: #b8cce0;
+  --text-muted: #7a8fa8;      /* raised from #6a7a8e */
+  --text-dim: #506070;        /* raised from #3d4e60 */
+  --text-faint: #3a5060;
+
+  /* Borders — always subtle */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-accent: rgba(255, 255, 255, 0.15);
+  --border-glass: rgba(255, 255, 255, 0.05);
+
+  /* Shopee orange — only for Shopee CTAs */
+  --shopee-orange: #EE4D2D;
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: "Inter", sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ============================================================
+   Scrollbar
+   ============================================================ */
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+::selection {
+  background: rgba(30, 109, 255, 0.22);
+  color: #ffffff;
+}
+
+/* ============================================================
+   Utility: Glass Card
+   ============================================================ */
+
+.glass-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glass-card:hover {
+  border-color: var(--border-accent);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+
+/* Primary — dark navy, silver-blue text */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, rgba(6, 22, 68, 0.88) 0%, rgba(10, 32, 94, 0.82) 100%);
+  color: #a8c2e0;
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 0.875rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  text-decoration: none;
+  border: 1px solid rgba(80, 140, 240, 0.22);
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.04) inset, 0 4px 20px rgba(8, 24, 80, 0.3);
+  backdrop-filter: blur(10px);
+}
+
+.btn-primary:hover {
+  color: #cce0f5;
+  border-color: rgba(100, 160, 255, 0.38);
+  background: linear-gradient(135deg, rgba(8, 28, 82, 0.94) 0%, rgba(14, 40, 108, 0.88) 100%);
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.06) inset, 0 4px 26px rgba(8, 24, 80, 0.4), 0 0 22px rgba(40, 100, 220, 0.12);
+}
+
+/* Dedicated navy button — hero Explore Collection */
+.btn-navy {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  background: linear-gradient(135deg, rgb(6, 18, 52) 0%, rgb(8, 26, 74) 100%) !important;
+  color: #a8c2e0 !important;
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 0.875rem;
+  border-radius: 12px;
+  cursor: pointer;
+  text-decoration: none;
+  border: 1px solid rgba(80, 140, 240, 0.28) !important;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.05) inset, 0 4px 20px rgba(4, 14, 50, 0.5), 0 0 16px rgba(30, 80, 200, 0.1);
+  backdrop-filter: blur(14px);
+  transition: color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.btn-navy:hover {
+  color: #cce0f5 !important;
+  border-color: rgba(110, 170, 255, 0.45) !important;
+  background: linear-gradient(135deg, rgb(8, 24, 68) 0%, rgb(12, 34, 96) 100%) !important;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.07) inset, 0 4px 28px rgba(4, 14, 50, 0.6), 0 0 28px rgba(40, 100, 220, 0.18);
+}
+
+/* Outline */
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 24px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #8a9ab8;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  font-size: 0.875rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.btn-outline:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  color: white;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Shopee — always use #EE4D2D */
+.btn-shopee {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: var(--shopee-orange);
+  color: white;
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 0.875rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+  text-decoration: none;
+}
+
+.btn-shopee:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* ============================================================
+   Badges
+   ============================================================ */
+
+.badge-new {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  border-radius: 20px;
+  font-family: "Outfit", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #4ade80;
+}
+
+.badge-preloved {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  border-radius: 20px;
+  font-family: "Outfit", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fbbf24;
+}
+
+.badge-sold-out {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  background: rgba(100, 100, 120, 0.1);
+  border: 1px solid rgba(100, 100, 120, 0.2);
+  border-radius: 20px;
+  font-family: "Outfit", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6a7a8e;
+}
+
+.badge-low-stock {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.18);
+  border-radius: 20px;
+  font-family: "Outfit", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fbbf24;
+}
+
+/* ============================================================
+   Gradient text — use sparingly
+   ============================================================ */
+
+.gradient-text {
+  background: linear-gradient(135deg, #ffffff 0%, #c0d0e0 60%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-cyan {
+  background: linear-gradient(135deg, #4d9fff 0%, #1e6dff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================================
+   Input
+   ============================================================ */
+
+.input-premium {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 10px;
+  color: var(--text-primary);
+  font-family: "Inter", sans-serif;
+  font-size: 0.9rem;
+  padding: 11px 16px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  outline: none;
+  width: 100%;
+}
+
+.input-premium::placeholder {
+  color: #506070;
+}
+
+.input-premium:focus {
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 0 0 3px rgba(30, 109, 255, 0.06);
+}
+
+/* ============================================================
+   Section spacing
+   ============================================================ */
+
+.section-pad {
+  padding: 88px 0;
+}
+
+@media (max-width: 768px) {
+  .section-pad {
+    padding: 64px 0;
+  }
+}
+
+/* ============================================================
+   Subtle glow — use max 1–2 per page
+   ============================================================ */
+
+.ambient-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+/* ============================================================
+   Marquee / Ticker — hero scrolling text
+   ============================================================ */
+
+@keyframes davenue-marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.davenue-marquee-track {
+  animation: davenue-marquee 36s linear infinite;
+}
+
+.davenue-marquee-track:hover {
+  animation-play-state: paused;
+}
